@@ -1,0 +1,43 @@
+# Downloaded datasets and trained models
+/training_data/
+/evaluation_data/
+/trained_model_checkpoints/
+/Geometry/
+
+# for data processing
+/post_process_classifications/
+
+# Manuscript reproduction data and results
+/results_data/
+/results_outputs/
+
+# Generated outputs and logs
+/checkpoints/
+/reports/
+/wandb/
+/figures/
+/plots/
+/processing_logs/
+/log
+
+# Local environment configuration
+.env
+.env.*
+!.env.example
+
+# Virtual environments
+/.venv/
+/venv/
+/b3d-venv-py311/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# IDE and editor settings
+.idea/
+.vscode/
+
+# macOS metadata
+.DS_Store
