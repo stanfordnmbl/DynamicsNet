@@ -52,6 +52,8 @@ Janelle M. Kaneda, Scott D. Uhlrich, Nicholas A. Bianco, Tian Tan, Scott L. Delp
   <a href="docs/reproduce_paper_results.md">Reproducing Paper Results</a>
 </p>
 
+https://github.com/user-attachments/assets/8665de96-a1b8-424c-ba73-37614a9fff9d
+
 # Installation
 
 ## macOS (Apple Silicon)
