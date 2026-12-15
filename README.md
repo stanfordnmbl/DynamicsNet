@@ -52,13 +52,6 @@ Janelle M. Kaneda, Scott D. Uhlrich, Nicholas A. Bianco, Tian Tan, Scott L. Delp
   <a href="docs/reproduce_paper_results.md">Reproducing Paper Results</a>
 </p>
 
-
-<p align="center">
-  <img src="assets/dynamicsnet_demo_for_github.gif"
-       alt="DynamicsNet predictions across activities"
-       width="100%">
-</p>
-
 # Installation
 
 ## macOS (Apple Silicon)
