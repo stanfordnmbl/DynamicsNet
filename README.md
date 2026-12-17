@@ -104,10 +104,16 @@ DynamicsNet/        # cloned repository
 ```
 
 ## Prepare input data
-DynamicsNet takes as input:
-- participant's scaled OpenSim skeletal model (`.osim`); should contain the degrees of freedom listed in [AddBiomechanicsDatasetSkeletonNames.py](src/data/AddBiomechanicsDatasetSkeletonNames.py)
-- OpenSim inverse kinematics file (`.mot`)
-- the trial's "activity" type (determines input feature filtering cutoff frequency)
+**DynamicsNet takes as input:**
+- participant's **scaled OpenSim skeletal model (`.osim`)**
+  - should contain the degrees of freedom listed in [AddBiomechanicsDatasetSkeletonNames.py](src/data/AddBiomechanicsDatasetSkeletonNames.py)
+- OpenSim **inverse kinematics file (`.mot`)**
+- the trial's **"activity" type** (determines input feature filtering cutoff frequency)
+  - Preset options are: `'transition_stop', 'sit-to-stand', 'transition_start', 'walking_ramp', 'jump_squatjump', 'running_treadmill', 'running', 'lunge', 'squat', 'jump_dropjump', 'standing', 'walking_treadmill', 'walking_overground', 'walking', 'stairs_descent', 'jump', 'standing_singlesupport', 'stairs_climb', 'stairs', 'other'`. Activity-specific filtering frequencies are defined in `CUTOFF_FREQS_LOOKUP` in [`src/data/helpers.py`](src/data/helpers.py)
+  - You can also adjust the filtering settings using the `eval-osim` arguments.
+
+> [!NOTE]
+> If you are evaluating a **treadmill** trial, be sure to include `treadmill` in the activity type and add the flag `--adjust-treadmill` to the `eval-osim` command below.
 
 Example input data from our manuscript case studies are in [our Zenodo repository](https://doi.org/10.5281/zenodo.24854317).
 
@@ -155,8 +161,9 @@ python src/main.py eval-osim --help
 For more information on the input options and requirements.
 
 ## Expected outputs
-The predicted ground reaction forces, centers of pressure, and ground
-reaction moments are saved in the specified output directory in a CSV file (`<trial_name>_pred_world.csv`). The `--plot-preds` flag generates plots of the model's predictions. Additionally, `pred_<trial_name>_ID_results.sto` contains inverse dynamics results using DynamicsNet predictions. 
+- The predicted ground reaction forces, centers of pressure, and free torques are saved in the specified output directory in a CSV file (`<trial_name>_pred_world.csv`).
+- `pred_<trial_name>_ID_results.sto` contains inverse dynamics results using DynamicsNet predictions. 
+- The `--plot-preds` flag generates plots of the model's predictions.
 
 # Dataset
 
@@ -294,6 +301,9 @@ Run:
 python src/main.py train --help
 ```
 For more information on the input options and requirements.
+
+> [!NOTE]
+> Despite setting random seeds, training DynamicsNet with the same configurations and on the same dataset may yield slightly different evaluation results due to nondeterministic operations. We share our trained model checkpoints in [our Zenodo repository](https://doi.org/10.5281/zenodo.24854317) to facilitate reproducing our paper results.
 
 ## Training with your own data
 
